@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+__p__pycache__/
+__pycache__/
+.venv/
+venv/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+target/
+*.o
+*.obj
+
+# Swift / Xcode
+DerivedData/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+.swiftpm/
+.build/
+
+# .NET
+bin/
+obj/
+*.user
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temp
+*.log
+tmp/
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Test and coverage
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+
+# Docker
+docker-compose.override.yml
+
+# BMAD output (large artifacts)
+_bmad-output/cache/
