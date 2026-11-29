@@ -55,3 +55,7 @@ docker-compose.override.yml
 
 # BMAD output (large artifacts)
 _bmad-output/cache/
+
+# BMAD install — personal installer answers (regenerated on every install)
+_bmad/config.user.toml
+_bmad/**/*.user.toml
