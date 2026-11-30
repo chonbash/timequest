@@ -123,6 +123,14 @@ Detailed platform PoC specs live in:
 | 2026-11-30 | all platform PoCs | PLANNED → BLOCKED | No target hardware/signing/entitlement |
 | 2026-11-30 | TIME/SEC/EDU/NET/DEP logic PoCs | PLANNED → READY | Runnable with local toolchain |
 | 2026-11-30 | TIME-POC-001..005, SEC-POC-002, EDU-POC-001/002/004 | READY → PASSED (LOGIC-ONLY) | `research/poc/time-management/run_time_pocs.py` (18/18), `research/poc/education/run_edu_pocs.py` (13/13) |
+| 2026-11-30 | WIN-POC-010 | → RUN 1 (9 PASS/3 FAIL/1 INFO), затем **REVIEWED: вердикты частично недействительны** | Независимое ревью `21-independent-review.md` §2 |
+| 2026-11-30 | IOS-POC-010 | → BUILD VERIFIED / DEVICE NOT RUN | 3 блокирующих дефекта исправлены, устройство не запускалось |
+| 2026-11-30 | **Phase 0** | **CLOSED — CONDITIONAL GO** | Решение владельца, `22-feasibility-decision.md` |
+
+**Статусы не повышены.** Незавершённые платформенные эксперименты (WIN-POC-010 прогон 2, IOS-POC-010
+на устройстве, MAC-POC-009, WEBOS-POC-001, сеть/деплой) не являются блокерами перехода к
+проектированию: они перенесены в кандидаты Technical Enablers (`22` §6). Строки выше сохраняют
+исходные статусы как исторический факт.
 
 ## PoC нативного управления (добавлены 2026-11-30 после ревью FND)
 
@@ -131,9 +139,9 @@ Detailed platform PoC specs live in:
 
 | ID | Проверяет | Артефакт | Статус | Что уже проверено | Блокер |
 |---|---|---|---|---|---|
-| IOS-POC-010 | FamilyControls без MDM: Block → Grant → Expire | `research/poc/ios/TimeQuestProbe/` | PREPARED | `xcodebuild` **BUILD SUCCEEDED** без подписи (device): .app со встроенным .appex; bundle id расширения префиксован (исправлена реальная ошибка); запуск в симуляторе iOS 26.5 — UI и FamilyActivityPicker работают (артефакты в `poc-results/IOS-POC-010/`) | iPhone ребёнка, Apple Developer, Development-entitlement |
+| IOS-POC-010 | FamilyControls без MDM: Block → Grant → Expire | `research/poc/ios/TimeQuestProbe/` | REVIEWED / NOT RUN ON DEVICE | 3 блокирующих дефекта найдены и исправлены (пустые entitlements, неверный `NSExtensionPointIdentifier`, перевёрнутая логика аренды); `xcodebuild` **BUILD SUCCEEDED**, в `.appex` верный extension point; см. `21-independent-review.md` §7 | iPhone ребёнка, Apple Developer, entitlement на app и extension |
 | IOS-POC-011 | MDM-резерв: `InstallProfile` → `RemoveProfile` → `InstallProfile` | раздел 2 в `26-device-management-proposal.md` | BLOCKED | API подтверждены по `apple/device-management` YAML | согласие на стирание iPhone (только при провале 010), APNs, NanoMDM |
-| WIN-POC-010 | Точечное правило AppLocker Apply/Remove/Expire/Backup/Restore | `research/poc/windows/applocker/` | **PARTIALLY VERIFIED (run 1)** | PowerShell 7.7 + стабы AppLocker: **12/12 проверок** (правило добавляется, чужое сохраняется, Remove идемпотентен, Restore возвращает состояние) | Windows VM (VMware Fusion есть локально) |
+| WIN-POC-010 | Точечное правило AppLocker Apply/Remove/Expire/Backup/Restore + закрытие запущенного приложения | `research/poc/windows/applocker/` | **RUN 1 REVIEWED, RUN 2 PENDING** | Прогон 1: 9 PASS / 3 FAIL / 1 INFO, но W1 ложноположителен (implicit deny), W8/W10 недействительны, REQ-020 не проверялся; исправлены Allow-база, W12/W14/W15/W16/W17/W18, добавлен `Invoke-TimeQuestExpiry.ps1`; XML-логика 14/14 на стабах; см. `21-independent-review.md` §2–§6 | Windows VM + прогон 2 (`run-vm-poc.sh tests/reboot/restore`) |
 | MAC-POC-009 | Device Enrollment без ABM + (позже) `DeniedBinaries` | `research/poc/macos/README.md` | BLOCKED | документально подтверждено: supervision без ABM; профиль снимается администратором | MDM-сервер с TLS, macOS 27 для части B |
 | WEBOS-POC-001 | Активное приложение, закрытие, удержание, devmode | `research/poc/smart-tv/` | PREPARED | синтаксис скрипта (`bash -n`), набор интерфейсов | телевизор, Developer Mode, IP |
 

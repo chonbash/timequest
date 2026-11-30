@@ -15,10 +15,16 @@
 | Gate 0 — Research readiness | **PASSED** | контекст, OQ, REQ, HYP, план PoC, правила доказательности, разведка среды |
 | Gate 1 — Market & documentation | **PASSED, один пробел** | готовы 04–10, 12–20, 24–26; отчёт 11 (модель времени) не оформлен, хотя модель проверена кодом |
 | Gate 2 — Experimental validation | **PARTIAL** | логика TIME/EDU/SEC — PASSED; iOS — сборка и симулятор; Windows — прогон 1 (9 PASS / 3 FAIL / 1 INFO); устройство iOS, TV, консоли — BLOCKED |
-| Gate 3 — Independent review | **NOT STARTED** | по указанию владельца не начинать |
-| Gate 4 — Feasibility decision | **NOT STARTED** | требует Gate 3 и решений владельца |
+| Gate 3 — Independent review | **COMPLETE (замечания открыты и приняты)** | `21-independent-review.md` |
+| Gate 4 — Feasibility decision | **CONDITIONAL GO** | `22-feasibility-decision.md` |
 
-Phase 0 **не закрыта**. Решение о реализуемости не принято.
+Phase 0 **закрыта решением владельца**. Решение: CONDITIONAL GO — переход к BMAD Analysis и Product
+Discovery. Неполностью выполненные критерии приняты владельцем и не переклассифицированы в
+подтверждённые; перечень — `22-feasibility-decision.md` §3.
+
+> **2026-11-30, независимое ревью и закрытие:** Gate 3 выполнен (оценка прогона 1, дефекты,
+> ограничения). Передача в продукт — `23-bmad-handover.md`. Прогон 2 Windows не выполнялся и
+> перенесён в кандидаты Technical Enablers (`22` §6), а не в блокеры.
 
 ---
 
@@ -191,7 +197,12 @@ Phase 0 **не закрыта**. Решение о реализуемости н
 
 ## 10. Необходимые действия владельца
 
-1. **Windows, прогон 2**: заменить `run-applocker-tests.ps1`, выполнить entry point, после перезагрузки —
+> Решением владельца от 2026-11-30 Phase 0 закрыта (CONDITIONAL GO). Пункты ниже **не являются
+> блокерами** перехода к проектированию: незавершённые эксперименты перенесены в кандидаты
+> Technical Enablers (`22-feasibility-decision.md` §6), а решения по OQ остаются входом в Product
+> Discovery (`23-bmad-handover.md` §4).
+
+1. **Windows, прогон 2** (кандидат EN-01/EN-02): заменить `run-applocker-tests.ps1`, выполнить entry point, после перезагрузки —
    ту же команду; прислать `REPORT.md`, `effective-policy-after-apply.xml`, `effective-policy-before.xml`.
 2. **iOS**: устройство ребёнка, Apple Developer Program, Development-entitlement; запуск IOS-POC-010.
 3. **macOS**: согласие на enrollment-профиль; macOS 27 для `DeniedBinaries`.
@@ -205,23 +216,27 @@ Phase 0 **не закрыта**. Решение о реализуемости н
 ## 11. Незавершённые изменения
 
 - `11-time-management-feasibility.md` — не написан (модель проверена кодом).
-- `21-independent-review.md`, `22-feasibility-decision.md`, `23-bmad-handover.md` — не начаты.
+- `21-independent-review.md`, `22-feasibility-decision.md`, `23-bmad-handover.md` — **выполнены**
+  (ревью, решение CONDITIONAL GO, пакет передачи).
 - Windows: прогон 2, вопрос W2, сценарий «автоматическое восстановление ограничения» (отдельно от W4).
 - iOS: запуск на устройстве.
 - macOS: часть A (enrollment) и часть B (DeniedBinaries, macOS 27).
 - webOS: WEBOS-POC-001 не выполнялся.
-- Gate 3 не начат — по указанию владельца.
+- Gate 3 выполнен (независимое ревью, замечания приняты владельцем); Gate 4 — CONDITIONAL GO (`22`).
 - Git checkpoint: коммит `b9df294` (67 файлов, 9786 строк) в `main`, **не отправлен** в origin.
 - В рабочем дереве остаются незакоммиченными `AGENTS.md` и `README.md` в корне — изменения сделаны до
   начала исследования, к Phase 0 не относятся; решение об их коммите — за владельцем.
 
 ---
 
-## 12. Рекомендуемый следующий эксперимент
+## 12. Следующий шаг
 
-**WIN-POC-010, прогон 2** — самый дешёвый и решающий: он закрывает три открытых вопроса сразу
-(область действия Deny-правила, сохранение после перезагрузки, попытка отключения без прав) и не требует
-никаких покупок. После него — IOS-POC-010 на реальном устройстве, как только появится Apple Developer.
+Phase 0 закрыта решением владельца, дальнейшее расширение feasibility study не выполняется.
+Следующий этап — **BMAD Analysis и Product Discovery**; вход — `23-bmad-handover.md`, решение —
+`22-feasibility-decision.md`.
+
+Незавершённые эксперименты (включая прогон 2 WIN-POC-010 и запуск iOS на устройстве) **не являются
+блокерами** и перенесены в кандидаты Technical Enablers (`22` §6).
 
 ---
 

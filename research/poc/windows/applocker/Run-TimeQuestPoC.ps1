@@ -122,7 +122,10 @@ function Invoke-Preflight {
         $xml = Get-AppLockerPolicy -Local -Xml
         $doc = [xml]$xml
         $count = 0
-        foreach ($c in $doc.AppLockerPolicy.RuleCollection) { $count += @($c.ChildNodes | Where-Object { $_.NodeType -eq 'Element' }).Count }
+        $ruleNames = @('FilePathRule', 'FileHashRule', 'FilePublisherRule')
+        foreach ($c in $doc.AppLockerPolicy.RuleCollection) {
+            if ($null -ne $c) { $count += @($c.ChildNodes | Where-Object { $_.NodeType -eq 'Element' -and $ruleNames -contains $_.Name }).Count }
+        }
         $report.baselineRules = $count
         Write-Host ("  Правил в локальной политике сейчас: {0}" -f $count)
     } catch {
@@ -154,7 +157,9 @@ function Confirm-Changes {
     Head 'Что будет изменено'
     Write-Host '  1. Создан локальный стандартный пользователь tqchild (случайный пароль, только в этой ВМ).'
     Write-Host ('  2. Скопирован cmd.exe в {0} как тестовое приложение (доступно пользователю Users).' -f (Join-Path $env:ProgramData 'TimeQuestPoC\testapp\testapp.exe'))
-    Write-Host '  3. Добавлено ОДНО правило AppLocker (Deny) для этого файла и только для tqchild.'
+    Write-Host '  3. Добавлены правила AppLocker: одно Deny для этого файла и только для tqchild,'
+    Write-Host '     плюс Allow-база (Path="*" и подписанные пакетные приложения) — иначе AppLocker'
+    Write-Host '     блокирует всё для всех (implicit deny).'
     Write-Host '  4. На время сценария W7 сетевой адаптер будет выключен и включён обратно.'
     Write-Host '  5. На время сценария W8 служба AppIDSvc будет остановлена и запущена обратно.'
     Write-Host '  6. Политика будет возвращена к исходной в конце (или командой -Recover).'
@@ -176,6 +181,7 @@ function New-FinalReport {
     $pass = @($all | Where-Object { $_.verdict -eq 'PASS' }).Count
     $fail = @($all | Where-Object { $_.verdict -eq 'FAIL' }).Count
     $info = @($all | Where-Object { $_.verdict -eq 'INFO' }).Count
+    $skip = @($all | Where-Object { $_.verdict -eq 'SKIP' -or $_.verdict -eq 'INVALID' }).Count
 
     $pf = if (Test-Path (Join-Path $Results 'preflight.json')) { Get-Content (Join-Path $Results 'preflight.json') -Raw | ConvertFrom-Json } else { $null }
 
@@ -187,7 +193,12 @@ function New-FinalReport {
         $lines += ("ОС: {0} build {1} ({2}), PS {3}" -f $pf.caption, $pf.build, $pf.architecture, $pf.psVersion)
         $lines += ("Правил в политике до теста: {0}" -f $pf.baselineRules)
     }
-    $lines += ("Итог: PASS={0}, FAIL={1}, INFO={2}" -f $pass, $fail, $info)
+    # Привязка отчёта к версии кода: без неё артефакт нельзя сопоставить с харнессом.
+    foreach ($scriptName in @('run-applocker-tests.ps1', 'TimeQuestAppLocker.ps1', 'Invoke-TimeQuestExpiry.ps1')) {
+        $p = Join-Path $Root $scriptName
+        if (Test-Path $p) { $lines += ("SHA256 {0}: {1}" -f $scriptName, (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash) }
+    }
+    $lines += ("Итог: PASS={0}, FAIL={1}, INFO={2}, SKIP/INVALID={3}" -f $pass, $fail, $info, $skip)
     $lines += ''
     $lines += '| ID | Сценарий | Ожидание | Факт | Вердикт |'
     $lines += '|---|---|---|---|---|'
@@ -201,6 +212,10 @@ function New-FinalReport {
     $w8 = $all | Where-Object { $_.id -eq 'W8' } | Select-Object -First 1
     $w10 = $all | Where-Object { $_.id -eq 'W10' } | Select-Object -First 1
     if ($w5) { $lines += ("- Уже запущенное приложение: {0} — {1}" -f $w5.verdict, $w5.actual) }
+    foreach ($id in @('W12', 'W15', 'W16', 'W17')) {
+        $row = $all | Where-Object { $_.id -eq $id } | Select-Object -First 1
+        if ($row) { $lines += ("- {0}: {1} — {2}" -f $id, $row.verdict, $row.actual) }
+    }
     if ($w8) { $lines += ("- Остановка AppIDSvc: {0} — {1}" -f $w8.verdict, $w8.actual) }
     if ($w10) { $lines += ("- Попытка отключения без прав: {0} — {1}" -f $w10.verdict, $w10.actual) }
 

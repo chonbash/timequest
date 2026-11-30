@@ -63,7 +63,7 @@ copy_in() {
 stage() {
   echo "== подготовка каталогов в госте"
   guest runProgramInGuest "$VMX" "C:\\Windows\\System32\\cmd.exe" /c "if not exist C:\\TimeQuest\\bin mkdir C:\\TimeQuest\\bin"
-  for f in TimeQuestAppLocker.ps1 collect-os-info.ps1 run-applocker-tests.ps1; do
+  for f in TimeQuestAppLocker.ps1 Invoke-TimeQuestExpiry.ps1 collect-os-info.ps1 run-applocker-tests.ps1; do
     echo "   копирую $f"
     copy_in "$HOST_DIR/$f" "C:\\TimeQuest\\bin\\$f" || return 1
   done

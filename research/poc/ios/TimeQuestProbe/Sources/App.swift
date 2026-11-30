@@ -48,10 +48,12 @@ struct ContentView: View {
                 }
 
                 Section("Локальный таймер (DeviceActivity)") {
-                    Stepper("Через \(model.leaseSeconds / 60) мин истечёт",
+                    Stepper("Разрешение на \(model.leaseSeconds / 60) мин",
                             value: $model.leaseSeconds, in: 900...7200, step: 900)
-                    Button("Запустить таймер + щит") { model.startLease() }
-                    Button("Остановить таймер") { model.stopLease() }
+                    LabeledContent("Мониторинг", value: model.monitoringActive ? "активен" : "нет")
+                    LabeledContent("Конец разрешения", value: model.leaseEndText)
+                    Button("Выдать время: снять щит + запланировать возврат") { model.grantLease() }
+                    Button("Вернуть ограничение сейчас") { model.relockNow(reason: "manual relock") }
                     Button("Показать активные мониторинги") { model.listActivities() }
                     Button("Проверить минимальный интервал") { model.probeMinimumInterval() }
                 }
@@ -80,6 +82,18 @@ final class ProbeModel: ObservableObject {
     @Published var log: [String] = []
     @Published var leaseSeconds: Int = 900
     @Published private(set) var authorization: AuthorizationStatus = AuthorizationCenter.shared.authorizationStatus
+    @Published private(set) var monitoringActive: Bool = false
+    @Published private(set) var leaseEndText: String = "—"
+
+    /// DeviceActivity rejects intervals shorter than 15 minutes (`intervalTooShort`).
+    static let minimumLeaseSeconds = 900
+
+    private static let timeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .none
+        formatter.timeStyle = .medium
+        return formatter
+    }()
 
     var statusText: String {
         switch authorization {
@@ -126,6 +140,21 @@ final class ProbeModel: ObservableObject {
 
     func refreshStatus() {
         authorization = AuthorizationCenter.shared.authorizationStatus
+        monitoringActive = Self.activityCenter.activities.contains(Self.leaseName)
+        if let end = SharedProbeSelection.leaseEnd() {
+            leaseEndText = Self.timeFormatter.string(from: end)
+            if end <= Date() {
+                if monitoringActive {
+                    // The extension should fire intervalDidEnd; wait for it, but record the state.
+                    append("lease ended at \(leaseEndText); monitor still registered")
+                } else {
+                    // The callback never fired (idle device / extension not loaded / monitoring lost).
+                    relockNow(reason: "self-heal: lease expired and no monitor is registered")
+                }
+            }
+        } else {
+            leaseEndText = "—"
+        }
     }
 
     // MARK: - Shielding
@@ -148,39 +177,79 @@ final class ProbeModel: ObservableObject {
         append("shield cleared")
     }
 
-    // MARK: - Local expiry
+    // MARK: - Grant / expiry
+    //
+    // Продуктовая семантика: выдача времени = СНЯТЬ щит и запланировать его возврат.
+    // В первой версии probe было наоборот (щит ставился при старте таймера), поэтому
+    // сценарий "получить время -> использовать -> потерять доступ" не проверялся.
 
-    func startLease() {
+    /// Grant: clear the shield now, register the local expiry, persist the end time.
+    func grantLease() {
         guard !selection.applicationTokens.isEmpty else {
-            append("lease: select an app first")
+            append("grant: select an app first")
             return
         }
-        SharedProbeSelection.save(selection)
-        Self.store.shield.applications = selection.applicationTokens
-
-        let now = Date()
-        let end = now.addingTimeInterval(TimeInterval(leaseSeconds))
+        guard leaseSeconds >= Self.minimumLeaseSeconds else {
+            append("grant: minimum lease is 15 min (DeviceActivity intervalTooShort)")
+            return
+        }
         let calendar = Calendar.current
-        let startComponents = calendar.dateComponents([.hour, .minute, .second], from: now)
-        let endComponents = calendar.dateComponents([.hour, .minute, .second], from: end)
+        let now = Date()
+        var end = now.addingTimeInterval(TimeInterval(leaseSeconds))
+        if !calendar.isDate(end, inSameDayAs: now) {
+            // DeviceActivitySchedule takes hour/minute/second only; an interval cannot cross
+            // midnight. Clamp and record it instead of silently scheduling the wrong day.
+            end = calendar.date(bySettingHour: 23, minute: 59, second: 30, of: now) ?? end
+            append("grant: interval clamped to end of day (schedule does not cross midnight)")
+        }
+
+        SharedProbeSelection.save(selection)
+        Self.store.shield.applications = nil
+        Self.store.shield.applicationCategories = nil
+        Self.store.shield.webDomains = nil
+        SharedProbeSelection.saveLeaseEnd(end)
 
         let schedule = DeviceActivitySchedule(
-            intervalStart: startComponents,
-            intervalEnd: endComponents,
+            // Start slightly in the future: a start equal to "now" can already be in the past
+            // by the time the system registers the schedule.
+            intervalStart: calendar.dateComponents([.hour, .minute, .second], from: now.addingTimeInterval(5)),
+            intervalEnd: calendar.dateComponents([.hour, .minute, .second], from: end),
             repeats: false
         )
         do {
             Self.activityCenter.stopMonitoring([Self.leaseName])
             try Self.activityCenter.startMonitoring(Self.leaseName, during: schedule)
-            append("lease started: \(leaseSeconds)s, monitoring \(Self.leaseName.rawValue)")
+            monitoringActive = true
+            leaseEndText = Self.timeFormatter.string(from: end)
+            append("granted \(leaseSeconds)s: shield cleared, expiry at \(leaseEndText)")
         } catch {
-            append("startMonitoring failed: \(error.localizedDescription)")
+            // Fail closed: never leave the app unshielded because scheduling failed.
+            SharedProbeSelection.saveLeaseEnd(nil)
+            Self.store.shield.applications = selection.applicationTokens
+            monitoringActive = false
+            append("startMonitoring failed: \(error.localizedDescription); fail-closed: shield restored")
         }
     }
 
     func stopLease() {
         Self.activityCenter.stopMonitoring([Self.leaseName])
+        monitoringActive = false
         append("lease monitoring stopped")
+    }
+
+    /// Restore the restriction immediately (manual, extension callback or self-heal).
+    func relockNow(reason: String) {
+        let saved = SharedProbeSelection.load() ?? selection
+        if saved.applicationTokens.isEmpty {
+            append("relock: no saved selection — \(reason)")
+        } else {
+            Self.store.shield.applications = saved.applicationTokens
+            append("shield applied to \(saved.applicationTokens.count) app(s) — \(reason)")
+        }
+        SharedProbeSelection.saveLeaseEnd(nil)
+        Self.activityCenter.stopMonitoring([Self.leaseName])
+        monitoringActive = false
+        leaseEndText = "—"
     }
 
     func listActivities() {

@@ -16,13 +16,16 @@ final class TimeQuestMonitor: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
         SharedProbeLog.append("intervalDidStart \(activity.rawValue)")
-        applyShieldFromSharedSelection(reason: "intervalDidStart")
+        // Начало разрешённого интервала = приложение должно быть ДОСТУПНО.
+        // Первая версия здесь ставила щит и тем самым отменяла только что выданное время.
+        clearShield(reason: "intervalDidStart")
     }
 
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
         SharedProbeLog.append("intervalDidEnd \(activity.rawValue) at \(Date())")
         applyShieldFromSharedSelection(reason: "intervalDidEnd")
+        SharedProbeSelection.saveLeaseEnd(nil)
     }
 
     override func eventDidReachThreshold(_ event: DeviceActivityEvent.Name,
@@ -40,6 +43,13 @@ final class TimeQuestMonitor: DeviceActivityMonitor {
         }
         store.shield.applications = selection.applicationTokens
         SharedProbeLog.append("\(reason): re-shielded \(selection.applicationTokens.count) app(s)")
+    }
+
+    private func clearShield(reason: String) {
+        store.shield.applications = nil
+        store.shield.applicationCategories = nil
+        store.shield.webDomains = nil
+        SharedProbeLog.append("\(reason): shield cleared for the granted interval")
     }
 }
 

@@ -1,0 +1,30 @@
+# IOS-POC-010 — пересборка после независимого ревью
+# 2026-11-30 18:21:34 MSK
+
+## typecheck
+app: OK
+monitor: OK
+
+## build
+** BUILD SUCCEEDED **
+
+## appex plist
+com.apple.deviceactivity.monitor-extension
+TimeQuestMonitor.TimeQuestMonitor
+
+## entitlements
+{
+  "com.apple.developer.family-controls" => true
+  "com.apple.security.application-groups" => [
+    0 => "group.com.timequest.probe"
+  ]
+}
+{
+  "com.apple.developer.family-controls" => true
+  "com.apple.security.application-groups" => [
+    0 => "group.com.timequest.probe"
+  ]
+}
+
+## scope
+Проверена конфигурация и сборка без подписи. Работа системных ограничений на устройстве НЕ проверялась.

@@ -2,7 +2,7 @@
 
 **Project:** TimeQuest / Family Control Platform (FCP)
 **Phase:** 0 (pre-BMAD)
-**Status:** IN PROGRESS
+**Status:** CLOSED — CONDITIONAL GO (решение владельца, 2026-11-30)
 **Started:** 2026-11-30
 **Decision owner:** project owner (`chonbash`)
 **Research lead:** Principal Solution Architect / independent technical researcher
@@ -47,9 +47,9 @@ BMAD.
 | 18 | [18-poc-register.md](18-poc-register.md) | DRAFT | PoC register, statuses, blockers |
 | 19 | [19-risk-register.md](19-risk-register.md) | DRAFT | Сводный реестр рисков RSK-001…032 |
 | 20 | [20-evidence-register.md](20-evidence-register.md) | DRAFT | Индекс EVD + лично перепроверенные источники |
-| 21 | 21-independent-review.md | **NOT STARTED** | Нужен независимый ревьюер (FND-001…006 уже получены от владельца) |
-| 22 | 22-feasibility-decision.md | **NOT STARTED** | Требует Gate 3 и решений владельца |
-| 23 | 23-bmad-handover.md | **NOT STARTED** | После решения (22) |
+| 21 | [21-independent-review.md](21-independent-review.md) | COMPLETE | Независимое ревью: оценка прогона 1, дефекты, ограничения, блокеры |
+| 22 | [22-feasibility-decision.md](22-feasibility-decision.md) | **APPROVED (CONDITIONAL GO)** | Решение, принятые пробелы, риски, кандидаты в Technical Enablers |
+| 23 | [23-bmad-handover.md](23-bmad-handover.md) | READY | Пакет передачи в BMAD Analysis / Product Discovery |
 | 24 | [24-native-api-matrix.md](24-native-api-matrix.md) | DRAFT | OP-01…14 × платформы: конкретные API, payload'ы, статусы |
 | 25 | [25-oss-reuse-matrix.md](25-oss-reuse-matrix.md) | DRAFT | Переиспользование: NanoMDM и др., лицензии и рекомендации |
 | 26 | [26-device-management-proposal.md](26-device-management-proposal.md) | DRAFT | Интеграция по платформам + сквозные PoC Block→Grant→Expire |
@@ -87,7 +87,7 @@ environment-dependent), **Low** (secondary/indirect evidence or material ambigui
 | macOS | 26.5.1 arm64, Xcode 26.6, iOS SDK 26.5 |
 | iOS-платформа | установлена в ходе работы (`xcodebuild -downloadPlatform iOS`), симулятор iOS 26.5 (iPhone 17) работает |
 | iOS-устройство | не подключено; Apple Developer/entitlement отсутствуют |
-| PowerShell | portable 7.7 в `~/.hermes/cache/scratch/pwsh` (для проверки синтаксиса и стабов) |
+| PowerShell | portable 7.4.6 в `~/.hermes/cache/scratch/pwsh` (для проверки синтаксиса и стабов) |
 | VMware Fusion | 26.0.1, `vmrun` 1.17.0 |
 | Windows VM | Windows 11 Pro ARM64 build 26200.9974, 2 vCPU/4 GB, NAT, ВМ **зашифрована** (vmrun требует пароль) |
 | Docker | 29.9.3 (не использовался) |
@@ -99,10 +99,24 @@ environment-dependent), **Low** (secondary/indirect evidence or material ambigui
 | Gate | Status | Evidence |
 |---|---|---|
 | Gate 0 — Research readiness | **PASSED** | Контекст, OQ, REQ, HYP, план PoC, правила доказательности, разведка среды |
-| Gate 1 — Market & documentation | **PASSED с одним пробелом** | 04–10, 12–20, 24–26 готовы; не оформлен 11 (модель времени) — проверен кодом |
-| Gate 2 — Experimental validation | **PARTIAL** | TIME/EDU/SEC — PASSED (логика); iOS — сборка + симулятор; Windows — прогон 1 (9 PASS/3 FAIL/1 INFO), прогон 2 ждёт; iOS-устройство/TV/консоли — BLOCKED |
-| Gate 3 — Independent review | **NOT STARTED** | Нужен независимый ревьюер; замечания владельца (FND-001…006) учтены |
-| Gate 4 — Feasibility decision | **NOT STARTED** | Требует Gate 3 и решений владельца по OQ-001…008, 019/020, 025/026/027 |
+| Gate 1 — Market & documentation | **PASSED с одним пробелом — принят владельцем** | 04–10, 12–20, 24–26 готовы; не оформлен 11 (модель времени) — проверен кодом |
+| Gate 2 — Experimental validation | **PARTIAL — принят владельцем** | TIME/EDU/SEC — PASSED (логика); iOS — сборка + симулятор, устройство не запускалось; Windows — прогон 1 (9 PASS/3 FAIL/1 INFO, вердикты частично недействительны), прогон 2 не выполнен; iOS-устройство/TV/консоли — не запускались |
+| Gate 3 — Independent review | **COMPLETE — замечания открыты и приняты владельцем** | `21-independent-review.md`: 10 существенных дефектов, из них исправлено 8 в коде; прогон 2 не выполнен |
+| Gate 4 — Feasibility decision | **CONDITIONAL GO** | `22-feasibility-decision.md`, решение владельца 2026-11-30 |
+
+## Закрытие Phase 0
+
+Phase 0 закрыта **решением владельца** со статусом **CONDITIONAL GO**. Цель фазы признана достигнутой:
+системные механизмы, готовые продукты и технические подходы, достаточные для начала продуктового
+проектирования, установлены; фундаментальных блокеров для MVP не найдено.
+
+**Критерии, выполненные не полностью, приняты владельцем для перехода к продуктовому проектированию.
+Они НЕ подтверждены экспериментально и НЕ переклассифицированы:** ни один платформенный PoC не получил
+статус PASSED; вердикты прогона 1, признанные недействительными, остаются такими; незавершённые
+эксперименты перенесены в кандидаты Technical Enablers (`22` §6).
+
+Перечень принятых пробелов — `22-feasibility-decision.md` §3; риски — §5; условия — §4.
+Пакет передачи — `23-bmad-handover.md`. Дальнейшее расширение feasibility study не выполняется.
 
 ## Environment limitations recorded at start
 
@@ -126,6 +140,10 @@ The final decision must not be `GO` while any P0 hypothesis that could invalidat
 scenario remains unverified. Permitted outcomes are defined in the master brief: GO, CONDITIONAL GO,
 PIVOT, BUY, NO-GO, DEFERRED. The decision document will state which requirements are proven,
 conditional, partial, unsupported, or unknown, and which owner decisions are required.
+
+**Реализовано 2026-11-30:** владелец выбрал **CONDITIONAL GO**. Непроверенные P0-условия не признаны
+подтверждёнными; они перенесены в `22` §3 (принятые пробелы), §4 (условия) и §5 (риски), а
+незавершённые эксперименты — в §6 (кандидаты Technical Enablers).
 
 ## Traceability chain
 

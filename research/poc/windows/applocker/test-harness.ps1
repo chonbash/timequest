@@ -52,19 +52,23 @@ function Check([string]$name, [bool]$ok, [string]$detail = '') {
 & $script -Action Apply -ExePath $exe -UserSid $sid -StatePath $state | Out-Null
 $doc = [xml]$global:PolicyXml
 $rules = @($doc.SelectNodes("/AppLockerPolicy/RuleCollection[@Type='Exe']/FilePathRule"))
-Check 'Apply keeps third-party rule' ($rules.Count -eq 2) "count=$($rules.Count)"
+Check 'Apply keeps third-party rule' ($rules.Count -eq 3) "count=$($rules.Count)"
 $ours = $doc.SelectSingleNode("/AppLockerPolicy/RuleCollection[@Type='Exe']/FilePathRule[@UserOrGroupSid='$sid']")
 Check 'Our rule exists' ($null -ne $ours)
 Check 'Our rule is Deny' ($null -ne $ours -and $ours.GetAttribute('Action') -eq 'Deny')
 Check 'Our rule path matches' ($null -ne $ours -and $ours.SelectSingleNode('Conditions/FilePathCondition').GetAttribute('Path') -eq $exe)
 Check 'Third-party rule untouched' ($null -ne $doc.SelectSingleNode("/AppLockerPolicy/RuleCollection[@Type='Exe']/FilePathRule[@Id='99999999-9999-9999-9999-999999999999']"))
 Check 'EnforcementMode unchanged' ($doc.SelectSingleNode("/AppLockerPolicy/RuleCollection[@Type='Exe']").GetAttribute('EnforcementMode') -eq 'Enabled')
+$allowAll = @($doc.SelectNodes("/AppLockerPolicy/RuleCollection[@Type='Exe']/FilePathRule[@Action='Allow']") | Where-Object { $_.SelectSingleNode('Conditions/FilePathCondition').GetAttribute('Path') -eq '*' })
+Check 'Allow baseline (Path=*) present' ($allowAll.Count -eq 1) "count=$($allowAll.Count)"
+$appx = @($doc.SelectNodes("/AppLockerPolicy/RuleCollection[@Type='Appx']/FilePublisherRule"))
+Check 'Packaged-app Allow baseline present' ($appx.Count -eq 1) "count=$($appx.Count)"
 
 # --- Apply again: idempotent, still two rules ---
 & $script -Action Apply -ExePath $exe -UserSid $sid -StatePath $state | Out-Null
 $doc = [xml]$global:PolicyXml
 $rules2 = @($doc.SelectNodes("/AppLockerPolicy/RuleCollection[@Type='Exe']/FilePathRule"))
-Check 'Re-Apply does not duplicate' ($rules2.Count -eq 2) "count=$($rules2.Count)"
+Check 'Re-Apply does not duplicate' ($rules2.Count -eq 3) "count=$($rules2.Count)"
 
 # --- Status ---
 $status = & $script -Action Status -ExePath $exe -UserSid $sid -StatePath $state | Out-String

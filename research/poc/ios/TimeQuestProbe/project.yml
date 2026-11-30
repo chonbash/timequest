@@ -25,6 +25,10 @@ targets:
       - Sources/SharedProbeSelection.swift
     entitlements:
       path: TimeQuestProbe.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.com.timequest.probe
     info:
       path: Info.plist
       properties:
@@ -51,10 +55,14 @@ targets:
       - Sources/SharedProbeSelection.swift
     entitlements:
       path: TimeQuestMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.com.timequest.probe
     info:
       path: MonitorInfo.plist
       properties:
         CFBundleDisplayName: TimeQuest Monitor
         NSExtension:
-          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).TimeQuestMonitor
