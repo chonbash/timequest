@@ -1,0 +1,97 @@
+{
+  "total": 13,
+  "passed": 13,
+  "results": [
+    {
+      "poc": "EDU-POC-001",
+      "case": "algebraic equivalence detects equal and unequal forms",
+      "status": "PASS",
+      "detail": "",
+      "ms": 4
+    },
+    {
+      "poc": "EDU-POC-001",
+      "case": "exact rational arithmetic, no float tolerance",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-001",
+      "case": "closed answers normalise case/space/punctuation",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-001",
+      "case": "grammar gaps graded against accepted forms",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-001",
+      "case": "code-injection payloads never graded as a correct answer",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-002",
+      "case": "difficulty rises on consistent success",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-002",
+      "case": "difficulty is floored and capped",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-002",
+      "case": "answering easy items raises the level over time",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-004",
+      "case": "injection reaches grading but not the ledger",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-004",
+      "case": "forged, replayed and cross-child receipts rejected",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-004",
+      "case": "low-confidence and review-required verdicts pay nothing",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-004",
+      "case": "one item can only pay once",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "EDU-POC-004",
+      "case": "residual risk: many injected items are bounded only per item",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    }
+  ]
+}

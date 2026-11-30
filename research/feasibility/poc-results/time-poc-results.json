@@ -1,0 +1,132 @@
+{
+  "total": 18,
+  "passed": 18,
+  "results": [
+    {
+      "poc": "TIME-POC-001",
+      "case": "8 threads x 40 reservation attempts never oversubscribe 300s",
+      "status": "PASS",
+      "detail": "",
+      "ms": 1
+    },
+    {
+      "poc": "TIME-POC-001",
+      "case": "same completion_id credited once under 8-thread replay",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-002",
+      "case": "unused reservation refunded exactly once",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-002",
+      "case": "client over-report cannot mint time",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-002",
+      "case": "expired reservation forfeit is balance-neutral",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-002",
+      "case": "daily entertainment cap blocks further reservation",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-003",
+      "case": "wall-clock rollback is denied",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-003",
+      "case": "forward clock jump fails closed",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-003",
+      "case": "frozen wall clock still hits monotonic budget",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-003",
+      "case": "lease length is clamped to max offline window",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-003",
+      "case": "reboot + clock rollback is denied",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-004",
+      "case": "revocation refunds once and invalidates the lease",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-004",
+      "case": "concurrency limit enforced",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-004",
+      "case": "lease bound to one child and one device",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-005",
+      "case": "existing lease expires during outage",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-005",
+      "case": "no new time can be minted while server is down",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    },
+    {
+      "poc": "TIME-POC-005",
+      "case": "200 random clock-walk trials stay within bound",
+      "status": "PASS",
+      "detail": "",
+      "ms": 10
+    },
+    {
+      "poc": "SEC-POC-002",
+      "case": "receipts: replay, forgery, cross-child and amount tampering rejected",
+      "status": "PASS",
+      "detail": "",
+      "ms": 0
+    }
+  ]
+}
