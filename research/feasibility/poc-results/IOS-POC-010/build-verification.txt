@@ -1,0 +1,22 @@
+# IOS-POC-010 build verification — 2026-11-30T08:38:41Z
+
+## xcodebuild (device, unsigned)
+
+** BUILD SUCCEEDED **
+
+
+## artifacts
+app: /Users/chonbash/Library/Developer/Xcode/DerivedData/TimeQuestProbe-gfxiyzizphrddlbihicchgviurjg/Build/Products/Debug-iphoneos/TimeQuestProbe.app
+./TimeQuestProbe
+
+## bundle ids
+  "CFBundleIdentifier" => "com.timequest.probe"
+  "CFBundleIdentifier" => "com.timequest.probe.monitor"
+    "NSExtensionPointIdentifier" => "com.apple.deviceactivity.monitor"
+    "NSExtensionPrincipalClass" => "TimeQuestMonitor.TimeQuestMonitor"
+
+## binary
+/Users/chonbash/Library/Developer/Xcode/DerivedData/TimeQuestProbe-gfxiyzizphrddlbihicchgviurjg/Build/Products/Debug-iphoneos/TimeQuestProbe.app/TimeQuestProbe: Mach-O 64-bit executable arm64
+
+## simulator run
+    iPhone 17 (9DE7996B-14ED-449E-9EB7-271CDC87A977) (Booted) 
