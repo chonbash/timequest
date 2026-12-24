@@ -1,6 +1,6 @@
 # 07 — macOS Feasibility
 
-**Workstream:** D — macOS (MacBook, Ярослав, 15)
+**Workstream:** D — macOS (MacBook, Ребёнок 1, 15)
 **Status:** DESK RESEARCH COMPLETE / ALL DEVICE PoCs BLOCKED
 **Date:** 2026-11-30
 **Researcher role:** macOS Platform Researcher (independent of Workstream B — iOS conclusions are not reused)

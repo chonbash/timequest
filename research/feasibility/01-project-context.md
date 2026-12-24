@@ -26,8 +26,8 @@ The product concept is a hypothesis, not a committed design:
 
 | Person | Age | Role | Notes |
 |---|---:|---|---|
-| Ярослав | 15 | Child | Device fleet: iPhone, Windows, MacBook, Smart TV, console |
-| Ольга | 12 | Child | Device fleet: iPhone, Windows, Smart TV, console |
+| Ребёнок 1 | 15 | Child | Device fleet: iPhone, Windows, MacBook, Smart TV, console |
+| Ребёнок 2 | 12 | Child | Device fleet: iPhone, Windows, Smart TV, console |
 | Родитель | — | Parent / Administrator | Single parent/administrator named in the brief; other caregivers not specified |
 
 `ASM-01`: the parent is the only administrator at MVP. Multi-parent support is an open question, not
@@ -41,7 +41,7 @@ unknown and critical; see `OQ-004`, `OQ-005`.
 
 ## 3. Declared device fleet
 
-| Platform | Ярослав | Ольга | Exact model / OS | Management state |
+| Platform | Ребёнок 1 | Ребёнок 2 | Exact model / OS | Management state |
 |---|---|---|---|---|
 | iPhone | Yes | Yes | UNKNOWN | UNKNOWN |
 | Windows PC | Yes | Yes | UNKNOWN (edition/version) | UNKNOWN |

@@ -175,7 +175,7 @@ antenna/DVB channels are outside every app-level control.
 
 ## 5. Per-user identity on a shared TV (hard point e)
 
-The requirement is to attribute a viewing session to Ярослав (15) or Ольга (12) — or to the parent —
+The requirement is to attribute a viewing session to Ребёнок 1 (15) or Ребёнок 2 (12) — or to the parent —
 on a device they share. The realistic options, and their reliability:
 
 | Option | How it works | Documented? | Reliability | Failure modes |

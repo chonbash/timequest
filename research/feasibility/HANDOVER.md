@@ -186,10 +186,10 @@ Discovery. Неполностью выполненные критерии при
 | Гость | Windows 11 Pro ARM64, build 26200.9974, 2 vCPU / 4 GB, NAT |
 | VMware Tools | активны |
 | Политика AppLocker | после прогона 1 восстановлена: **0 правил**; прогон 2 прервался до изменений |
-| Учётные записи | `dzhda` (админ), `tqchild` (стандартный, создан для PoC) |
+| Учётные записи | `parent` (админ), `tqchild` (стандартный, создан для PoC) |
 | Тестовое приложение | `C:\ProgramData\TimeQuestPoC\testapp\testapp.exe` (копия `cmd.exe`) |
 | Служба `AppIDSvc` | Manual; после перезагрузки может быть Stopped |
-| Результаты | `C:\Users\dzhda\Downloads\applocker\results\` |
+| Результаты | `C:\Users\parent\Downloads\applocker\results\` |
 | Снимок ВМ | создавался ли вручную — **неизвестно**, проверить в Fusion |
 | Посторонняя политика | в ВМ что-то блокирует `wevtutil.exe` при 0 локальных правилах AppLocker — происхождение неизвестно |
 
@@ -268,7 +268,7 @@ xcodebuild -project TimeQuestProbe.xcodeproj -scheme TimeQuestProbe \
   -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
 
 # Windows (внутри ВМ, от администратора)
-cd C:\Users\dzhda\Downloads\applocker
+cd C:\Users\parent\Downloads\applocker
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-TimeQuestPoC.ps1
 # после перезагрузки — та же команда; аварийно:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-TimeQuestPoC.ps1 -Recover

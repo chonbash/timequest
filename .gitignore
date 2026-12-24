@@ -59,3 +59,6 @@ _bmad-output/cache/
 # BMAD install — personal installer answers (regenerated on every install)
 _bmad/config.user.toml
 _bmad/**/*.user.toml
+
+# BMAD run memlogs — local audit trail, not published
+**/.memlog.md
